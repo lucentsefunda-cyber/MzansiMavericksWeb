@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Buddy Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --primary-light: #4895ef;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --success: #4ade80;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --gray-light: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logo i {
+            font-size: 1.8rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3aa8d4;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Page Sections */
+        .page {
+            display: none;
+            min-height: 80vh;
+            padding: 2rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn-large {
+            padding: 0.8rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .auth-tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gray);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .auth-tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        .social-auth {
+            display: flex;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 0.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--gray-light);
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .social-btn:hover {
+            background: #f8fafc;
+            transform: translateY(-2px);
+        }
+
+        .divider {
+            text-align: center;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-light);
+        }
+
+        .divider span {
+            background: white;
+            padding: 0 1rem;
+            color: var(--gray);
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-message h2 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-message p {
+            color: var(--gray);
+        }
+
+        /* Study Groups */
+        .study-groups {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .group-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .group-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+
+        .group-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .group-id {
+            font-size: 0.8rem;
+            color: var(--gray);
+            background: #f1f5f9;
+            padding: 0.3rem 0.6rem;
+            border-radius: 20px;
+        }
+
+        .group-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .group-course {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .group-members {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .group-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.4rem 1rem;
+            font-size: 0.8rem;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--gray-light);
+        }
+
+        /* Create Group Modal */
+        .create-group-modal {
+            display: none;
+        }
+
+        .create-group-form {
+            max-width: 500px;
+        }
+
+        /* Chat Interface */
+        .chat-interface {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            height: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .ai-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .chat-messages {
+            height: calc(100% - 130px);
+            overflow-y: auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            max-width: 80%;
+            animation: messageFadeIn 0.3s;
+        }
+
+        @keyframes messageFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.system {
+            max-width: 100%;
+            text-align: center;
+            color: var(--gray);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .message.user {
+            margin-left: auto;
+        }
+
+        .message.ai {
+            background: #f0f7ff;
+            border-left: 3px solid var(--accent);
+        }
+
+        .message-content {
+            padding: 0.8rem 1rem;
+            border-radius: 10px;
+            background: #f1f5f9;
+        }
+
+        .message.user .message-content {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message.ai .message-content {
+            background: #f0f7ff;
+        }
+
+        .message-sender {
+            font-size: 0.8rem;
+            margin-bottom: 0.3rem;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        .message.user .message-sender {
+            text-align: right;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .message-time {
+            font-size: 0.7rem;
+            color: var(--gray);
+            margin-top: 0.3rem;
+        }
+
+        .message.user .message-time {
+            text-align: right;
+        }
+
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--gray-light);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--gray-light);
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+
+        .chat-input input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .send-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .send-btn:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .send-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Resources Section */
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .resource-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .resource-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--success));
+        }
+
+        .resource-type {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary-light);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* About Page */
+        .about-content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-section {
+            margin-bottom: 2rem;
+        }
+
+        .about-section h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Toast Notifications */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            background: var(--dark);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--error);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                gap: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .study-groups {
+                grid-template-columns: 1fr;
+            }
+            
+            .chat-interface {
+                height: 500px;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo" id="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Study Buddy Connect</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="groups">Study Groups</a></li>
+                    <li><a href="#" class="nav-link" data-page="resources">Resources</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="login-btn">Sign In</button>
+                <button class="btn btn-primary" id="register-btn">Get Started</button>
+                <button class="btn btn-outline" id="logout-btn" style="display: none;">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="container">
+                <h1>Connect. Learn. Succeed.</h1>
+                <p>Join study groups, share resources, and achieve your academic goals with Study Buddy Connect.</p>
+                <button class="btn btn-primary btn-large" id="hero-get-started">Get Started</button>
+            </div>
+        </div>
+        
+        <div class="container">
+            <div class="about-section">
+                <h2>Why Study Buddy Connect?</h2>
+                <p>Study Buddy Connect is the ultimate platform for students to collaborate, share knowledge, and excel in their academic journey. Our platform brings together students from various courses to form study groups, share resources, and learn from each other.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Study Groups</h3>
+                        <p>Create or join study groups based on your courses and interests.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-robot"></i>
+                        <h3>AI Study Buddy</h3>
+                        <p>Get personalized study plans and tips from our AI assistant.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-share-alt"></i>
+                        <h3>Resource Sharing</h3>
+                        <p>Share and discover study materials with your group members.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-comments"></i>
+                        <h3>Real-time Chat</h3>
+                        <p>Communicate with your study group in real-time.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Study Groups Page -->
+    <section id="groups-page" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <div class="welcome-message">
+                    <h2 id="welcome-user">Study Groups</h2>
+                    <p>Join existing groups or create your own</p>
+                </div>
+                <button class="btn btn-primary" id="create-group-btn">Create Study Group</button>
+            </div>
+            
+            <div class="study-groups" id="study-groups-container">
+                <!-- Study groups will be populated here -->
+            </div>
+            
+            <div class="chat-interface" id="chat-interface">
+                <div class="chat-header">
+                    <div class="chat-title">Study Group Chat</div>
+                    <div class="ai-toggle">
+                        <span>AI Study Buddy</span>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="ai-toggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <!-- Messages will be populated here -->
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="message-input" placeholder="Type a message...">
+                    <button class="send-btn" id="send-message">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Page -->
+    <section id="resources-page" class="page">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Shared Resources</h2>
+                <button class="btn btn-primary" id="add-resource-btn">Add Resource</button>
+            </div>
+            <div class="resources-grid" id="resources-grid">
+                <!-- Resources will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about-page" class="page">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-section">
+                    <h2>About Study Buddy Connect</h2>
+                    <p>Study Buddy Connect is a platform designed to help students collaborate and succeed in their academic endeavors. Our mission is to create a supportive community where students can connect with peers, share knowledge, and achieve their educational goals.</p>
+                </div>
+                
+                <div class="about-section">
+                    <h2>Our Features</h2>
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>Easy Registration</h3>
+                            <p>Sign up with your email and course information to get started.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-search"></i>
+                            <h3>Find Study Groups</h3>
+                            <p>Discover study groups based on your courses and interests.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-plus-circle"></i>
+                            <h3>Create Groups</h3>
+                            <p>Start your own study group and invite classmates to join.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-comment-dots"></i>
+                            <h3>Group Chat</h3>
+                            <p>Communicate with your study group in real-time.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>AI Study Assistant</h3>
+                            <p>Get personalized study plans and tips from our AI assistant.</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-file-upload"></i>
+                            <h3>Resource Sharing</h3>
+                            <p>Upload and share study materials with your group.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="about-section">
+                    <h2>How It Works</h2>
+                    <ol style="padding-left: 1.5rem; margin-top: 1rem;">
+                        <li style="margin-bottom: 0.5rem;">Create an account with your email and course information</li>
+                        <li style="margin-bottom: 0.5rem;">Browse existing study groups or create your own</li>
+                        <li style="margin-bottom: 0.5rem;">Join groups that match your interests and courses</li>
+                        <li style="margin-bottom: 0.5rem;">Start chatting with group members and sharing resources</li>
+                        <li style="margin-bottom: 0.5rem;">Use the AI Study Buddy for personalized study assistance</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-auth-modal">&times;</span>
+            <div class="auth-tabs">
+                <div class="auth-tab active" id="login-tab">Sign In</div>
+                <div class="auth-tab" id="register-tab">Create Account</div>
+            </div>
+            
+            <div class="auth-form active" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="Enter your password">
+                </div>
+                <button class="btn btn-primary" id="login-submit" style="width: 100%;">Sign In</button>
+                
+                <div class="divider"><span>OR</span></div>
+                
+                <div class="social-auth">
+                    <button class="social-btn">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                </div>
+                
+                <div style="text-align: center; margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary); text-decoration: none;">Forgot Password?</a>
+                </div>
+            </div>
+            
+            <div class="auth-form" id="register-form">
+                <div class="form-group">
+                    <label for="register-email">Email Address</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Password</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="Create a password">
+                </div>
+                <div class="form-group">
+                    <label for="register-course">Select Your Course</label>
+                    <select id="register-course" class="form-control">
+                        <option value="">Select a course</option>
+                        <option value="CS101">Computer Science 101</option>
+                        <option value="MATH202">Mathematics 202</option>
+                        <option value="PHY150">Physics 150</option>
+                        <option value="BIO110">Biology 110</option>
+                        <option value="CHEM201">Chemistry 201</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" id="register-submit" style="width: 100%;">Sign Up</button>
+                
+                <div class="divider"><span>OR</span></div>
+                
+                <div class="social-auth">
+                    <button class="social-btn">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Group Modal -->
+    <div class="modal create-group-modal" id="create-group-modal">
+        <div class="modal-content create-group-form">
+            <span class="close-modal" id="close-create-group-modal">&times;</span>
+            <h2 style="margin-bottom: 1.5rem;">Create Study Group</h2>
+            <div class="form-group">
+                <label for="group-name">Group Name</label>
+                <input type="text" id="group-name" class="form-control" placeholder="Enter group name">
+            </div>
+            <div class="form-group">
+                <label for="group-course">Course (e.g., MATH202, CS101)</label>
+                <input type="text" id="group-course" class="form-control" placeholder="Enter course code">
+            </div>
+            <div class="form-group">
+                <label for="group-location">Meeting Location</label>
+                <input type="text" id="group-location" class="form-control" placeholder="Enter meeting location">
+            </div>
+            <div class="form-group">
+                <label for="group-description">Description (Optional)</label>
+                <textarea id="group-description" class="form-control" placeholder="Enter group description" rows="3"></textarea>
+            </div>
+            <button class="btn btn-primary" id="create-group-submit" style="width: 100%;">Create Study Group</button>
+            
+            <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--gray-light);">
+                <h3 style="font-size: 1rem; margin-bottom: 1rem;">Tips for creating a great study group:</h3>
+                <ul style="color: var(--gray); font-size: 0.9rem; padding-left: 1.2rem;">
+                    <li>Choose a descriptive group name</li>
+                    <li>Include the course code for easy identification</li>
+                    <li>Specify a convenient meeting location</li>
+                    <li>Add a brief description of your study goals</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Study Buddy Connect</h3>
+                    <p>Connect with fellow students, share resources, and achieve academic success together.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="groups">Study Groups</a></li>
+                        <li><a href="#" class="nav-link" data-page="resources">Resources</a></li>
+                        <li><a href="#" class="nav-link" data-page="about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <ul>
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Study Buddy Connect. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // App Data Storage (using localStorage)
+        const AppData = {
+            // Initialize data if not exists
+            init: function() {
+                if (!localStorage.getItem('studyBuddyUsers')) {
+                    localStorage.setItem('studyBuddyUsers', JSON.stringify([]));
+                }
+                
+                if (!localStorage.getItem('studyBuddyGroups')) {
+                    // Create some sample groups
+                    const sampleGroups = [
+                        { 
+                            id: this.generateId(), 
+                            name: 'Maths Study Group', 
+                            course: 'MATH202', 
+                            location: 'Library Room 201', 
+                            description: 'Focusing on calculus and linear algebra',
+                            members: ['demo-user'],
+                            memberCount: 1,
+                            createdBy: 'demo-user',
+                            createdAt: new Date().toISOString()
+                        },
+                        { 
+                            id: this.generateId(), 
+                            name: 'Web Dev Masters', 
+                            course: 'CS101', 
+                            location: 'Computer Lab B', 
+                            description: 'Web development study group for beginners',
+                            members: ['demo-user'],
+                            memberCount: 1,
+                            createdBy: 'demo-user',
+                            createdAt: new Date().toISOString()
+                        },
+                        { 
+                            id: this.generateId(), 
+                            name: 'Physics Study Squad', 
+                            course: 'PHY150', 
+                            location: 'Science Building Room 305', 
+                            description: 'Study group for introductory physics',
+                            members: ['demo-user'],
+                            memberCount: 1,
+                            createdBy: 'demo-user',
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+                    localStorage.setItem('studyBuddyGroups', JSON.stringify(sampleGroups));
+                }
+                
+                if (!localStorage.getItem('studyBuddyMessages')) {
+                    localStorage.setItem('studyBuddyMessages', JSON.stringify({}));
+                }
+                
+                if (!localStorage.getItem('studyBuddyResources')) {
+                    localStorage.setItem('studyBuddyResources', JSON.stringify({}));
+                }
+            },
+            
+            // User management
+            getUsers: function() {
+                return JSON.parse(localStorage.getItem('studyBuddyUsers') || '[]');
+            },
+            
+            addUser: function(user) {
+                const users = this.getUsers();
+                users.push(user);
+                localStorage.setItem('studyBuddyUsers', JSON.stringify(users));
+            },
+            
+            findUser: function(email) {
+                const users = this.getUsers();
+                return users.find(user => user.email === email);
+            },
+            
+            // Group management
+            getGroups: function() {
+                return JSON.parse(localStorage.getItem('studyBuddyGroups') || '[]');
+            },
+            
+            addGroup: function(group) {
+                const groups = this.getGroups();
+                groups.push(group);
+                localStorage.setItem('studyBuddyGroups', JSON.stringify(groups));
+            },
+            
+            findGroup: function(id) {
+                const groups = this.getGroups();
+                return groups.find(group => group.id === id);
+            },
+            
+            // Message management
+            getMessages: function(groupId) {
+                const messages = JSON.parse(localStorage.getItem('studyBuddyMessages') || '{}');
+                return messages[groupId] || [];
+            },
+            
+            addMessage: function(groupId, message) {
+                const messages = JSON.parse(localStorage.getItem('studyBuddyMessages') || '{}');
+                if (!messages[groupId]) messages[groupId] = [];
+                messages[groupId].push(message);
+                localStorage.setItem('studyBuddyMessages', JSON.stringify(messages));
+            },
+            
+            // Resource management
+            getResources: function(groupId) {
+                const resources = JSON.parse(localStorage.getItem('studyBuddyResources') || '{}');
+                return resources[groupId] || [];
+            },
+            
+            addResource: function(groupId, resource) {
+                const resources = JSON.parse(localStorage.getItem('studyBuddyResources') || '{}');
+                if (!resources[groupId]) resources[groupId] = [];
+                resources[groupId].push(resource);
+                localStorage.setItem('studyBuddyResources', JSON.stringify(resources));
+            },
+            
+            // Utility function to generate unique IDs
+            generateId: function() {
+                return Math.random().toString(36).substring(2, 9);
+            }
+        };
+
+        // DOM Elements
+        const authModal = document.getElementById('auth-modal');
+        const loginBtn = document.getElementById('login-btn');
+        const registerBtn = document.getElementById('register-btn');
+        const logoutBtn = document.getElementById('logout-btn');
+        const heroGetStarted = document.getElementById('hero-get-started');
+        const closeAuthModal = document.getElementById('close-auth-modal');
+        const loginTab = document.getElementById('login-tab');
+        const registerTab = document.getElementById('register-tab');
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const loginSubmit = document.getElementById('login-submit');
+        const registerSubmit = document.getElementById('register-submit');
+        const welcomeUser = document.getElementById('welcome-user');
+        const studyGroupsContainer = document.getElementById('study-groups-container');
+        const createGroupBtn = document.getElementById('create-group-btn');
+        const createGroupModal = document.getElementById('create-group-modal');
+        const closeCreateGroupModal = document.getElementById('close-create-group-modal');
+        const createGroupSubmit = document.getElementById('create-group-submit');
+        const chatInterface = document.getElementById('chat-interface');
+        const chatMessages = document.getElementById('chat-messages');
+        const messageInput = document.getElementById('message-input');
+        const sendMessage = document.getElementById('send-message');
+        const aiToggle = document.getElementById('ai-toggle');
+        const resourcesGrid = document.getElementById('resources-grid');
+        const addResourceBtn = document.getElementById('add-resource-btn');
+        const toast = document.getElementById('toast');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const logo = document.getElementById('logo');
+
+        // App State
+        let currentUser = null;
+        let isAIModeEnabled = false;
+        let currentGroup = null;
+
+        // Initialize app data
+        AppData.init();
+
+        // Event Listeners
+        loginBtn.addEventListener('click', () => openAuthModal('login'));
+        registerBtn.addEventListener('click', () => openAuthModal('register'));
+        heroGetStarted.addEventListener('click', () => openAuthModal('register'));
+        closeAuthModal.addEventListener('click', closeModal);
+        loginTab.addEventListener('click', () => switchAuthTab('login'));
+        registerTab.addEventListener('click', () => switchAuthTab('register'));
+        loginSubmit.addEventListener('click', handleLogin);
+        registerSubmit.addEventListener('click', handleRegister);
+        createGroupBtn.addEventListener('click', () => createGroupModal.style.display = 'flex');
+        closeCreateGroupModal.addEventListener('click', () => createGroupModal.style.display = 'none');
+        createGroupSubmit.addEventListener('click', handleCreateGroup);
+        sendMessage.addEventListener('click', handleSendMessage);
+        messageInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleSendMessage();
+        });
+        aiToggle.addEventListener('change', (e) => {
+            isAIModeEnabled = e.target.checked;
+            updateAIIndicator();
+            if (isAIModeEnabled) showAIWelcomeMessage();
+        });
+        addResourceBtn.addEventListener('click', handleAddResource);
+        logoutBtn.addEventListener('click', handleLogout);
+
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page') + '-page';
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show the selected page
+                showPage(pageId);
+            });
+        });
+
+        // Logo click to go home
+        logo.addEventListener('click', () => {
+            navLinks.forEach(nav => nav.classList.remove('active'));
+            document.querySelector('.nav-link[data-page="home"]').classList.add('active');
+            showPage('home-page');
+        });
+
+        // Footer nav links
+        document.querySelectorAll('.footer-section .nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('data-page') + '-page';
+                
+                // Update active nav link
+                navLinks.forEach(nav => nav.classList.remove('active'));
+                document.querySelector(`.nav-link[data-page="${link.getAttribute('data-page')}"]`).classList.add('active');
+                
+                // Show the selected page
+                showPage(pageId);
+            });
+        });
+
+        // Page Navigation Function
+        function showPage(pageId) {
+            // Hide all pages
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show the selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // If user is logged in, update content for specific pages
+            if (currentUser) {
+                if (pageId === 'groups-page') {
+                    loadStudyGroups();
+                    if (currentGroup) {
+                        showChatInterface();
+                        loadMessages();
+                    }
+                } else if (pageId === 'resources-page') {
+                    loadResources();
+                }
+            } else {
+                // If not logged in, show auth modal when trying to access protected pages
+                if (pageId !== 'home-page' && pageId !== 'about-page') {
+                    openAuthModal('login');
+                    showPage('home-page');
+                    document.querySelector('.nav-link[data-page="home"]').classList.add('active');
+                }
+            }
+        }
+
+        // Modal Functions
+        function openAuthModal(tab) {
+            authModal.style.display = 'flex';
+            switchAuthTab(tab);
+        }
+
+        function closeModal() {
+            authModal.style.display = 'none';
+            createGroupModal.style.display = 'none';
+        }
+
+        function switchAuthTab(tab) {
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+            } else {
+                registerTab.classList.add('active');
+                loginTab.classList.remove('active');
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+            }
+        }
+
+        // Auth Functions
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!email || !password) {
+                showToast('Please enter both email and password', 'error');
+                return;
+            }
+            
+            // Check if user exists
+            const user = AppData.findUser(email);
+            
+            if (user && user.password === password) {
+                currentUser = user;
+                closeModal();
+                updateUIForLoggedInUser();
+                showToast('Login successful!', 'success');
+                
+                // Redirect to groups page
+                showPage('groups-page');
+                document.querySelector('.nav-link[data-page="home"]').classList.remove('active');
+                document.querySelector('.nav-link[data-page="groups"]').classList.add('active');
+            } else {
+                showToast('Invalid email or password', 'error');
+            }
+        }
+
+        function handleRegister() {
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const course = document.getElementById('register-course').value;
+            
+            if (!email || !password || !course) {
+                showToast('Please fill in all fields', 'error');
+                return;
+            }
+            
+            // Check if user already exists
+            if (AppData.findUser(email)) {
+                showToast('User with this email already exists', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: AppData.generateId(),
+                email: email,
+                password: password,
+                course: course,
+                createdAt: new Date().toISOString()
+            };
+            
+            AppData.addUser(newUser);
+            currentUser = newUser;
+            
+            closeModal();
+            updateUIForLoggedInUser();
+            showToast('Account created successfully!', 'success');
+            
+            // Redirect to groups page
+            showPage('groups-page');
+            document.querySelector('.nav-link[data-page="home"]').classList.remove('active');
+            document.querySelector('.nav-link[data-page="groups"]').classList.add('active');
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            updateUIForLoggedOutUser();
+            showToast('Logged out successfully', 'success');
+            showPage('home-page');
+            document.querySelector('.nav-link[data-page="home"]').classList.add('active');
+        }
+
+        function updateUIForLoggedInUser() {
+            loginBtn.style.display = 'none';
+            registerBtn.style.display = 'none';
+            logoutBtn.style.display = 'block';
+            welcomeUser.textContent = `Welcome back, ${currentUser.email.split('@')[0]}!`;
+        }
+
+        function updateUIForLoggedOutUser() {
+            loginBtn.style.display = 'block';
+            registerBtn.style.display = 'block';
+            logoutBtn.style.display = 'none';
+            welcomeUser.textContent = 'Study Groups';
+        }
+
+        // Dashboard Functions
+        function loadStudyGroups() {
+            const groups = AppData.getGroups();
+            
+            studyGroupsContainer.innerHTML = '';
+            
+            if (groups.length === 0) {
+                studyGroupsContainer.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-users"></i>
+                        <h3>No Study Groups Yet</h3>
+                        <p>Create your first study group to get started!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            groups.forEach(group => {
+                const groupCard = document.createElement('div');
+                groupCard.className = 'group-card';
+                groupCard.innerHTML = `
+                    <div class="group-header">
+                        <div>
+                            <div class="group-name">${group.name}</div>
+                            <div class="group-course">${group.course}</div>
+                        </div>
+                        <div class="group-id">#${group.id.substring(0, 6)}</div>
+                    </div>
+                    <div class="group-members">
+                        <i class="fas fa-users"></i> ${group.memberCount} members
+                    </div>
+                    <div class="group-actions">
+                        <button class="btn btn-primary btn-small join-group" data-id="${group.id}">Join Group</button>
+                        <button class="btn btn-outline btn-small view-group" data-id="${group.id}">View</button>
+                    </div>
+                `;
+                
+                studyGroupsContainer.appendChild(groupCard);
+            });
+            
+            // Add event listeners to group buttons
+            document.querySelectorAll('.join-group').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const groupId = e.target.getAttribute('data-id');
+                    joinGroup(groupId);
+                });
+            });
+            
+            document.querySelectorAll('.view-group').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const groupId = e.target.getAttribute('data-id');
+                    selectGroup(groupId);
+                });
+            });
+        }
+
+        function joinGroup(groupId) {
+            const group = AppData.findGroup(groupId);
+            if (group && !group.members.includes(currentUser.id)) {
+                group.members.push(currentUser.id);
+                group.memberCount++;
+                
+                // Update groups in storage
+                const groups = AppData.getGroups();
+                const index = groups.findIndex(g => g.id === groupId);
+                if (index !== -1) {
+                    groups[index] = group;
+                    localStorage.setItem('studyBuddyGroups', JSON.stringify(groups));
+                }
+                
+                showToast(`Joined ${group.name} successfully!`, 'success');
+                loadStudyGroups();
+            } else {
+                showToast('You are already a member of this group', 'info');
+            }
+        }
+
+        function selectGroup(groupId) {
+            currentGroup = groupId;
+            showChatInterface();
+            loadMessages();
+            loadResources();
+            showToast(`Switched to ${AppData.findGroup(groupId).name}`, 'success');
+        }
+
+        function showChatInterface() {
+            chatInterface.style.display = 'block';
+            chatMessages.innerHTML = '';
+            
+            // Add welcome message
+            addSystemMessage('Welcome to the study group chat! Start a conversation with your study buddies.');
+            
+            // If AI mode is enabled, show AI welcome
+            if (isAIModeEnabled) {
+                showAIWelcomeMessage();
+            }
+        }
+
+        function handleCreateGroup() {
+            const name = document.getElementById('group-name').value;
+            const course = document.getElementById('group-course').value;
+            const location = document.getElementById('group-location').value;
+            const description = document.getElementById('group-description').value;
+            
+            if (!name || !course || !location) {
+                showToast('Please fill in all required fields', 'error');
+                return;
+            }
+            
+            const newGroup = {
+                id: AppData.generateId(),
+                name: name,
+                course: course,
+                location: location,
+                description: description,
+                members: [currentUser.id],
+                memberCount: 1,
+                createdBy: currentUser.id,
+                createdAt: new Date().toISOString()
+            };
+            
+            AppData.addGroup(newGroup);
+            showToast(`Created group: ${name}`, 'success');
+            createGroupModal.style.display = 'none';
+            
+            // Reset form
+            document.getElementById('group-name').value = '';
+            document.getElementById('group-course').value = '';
+            document.getElementById('group-location').value = '';
+            document.getElementById('group-description').value = '';
+            
+            // Reload groups
+            loadStudyGroups();
+            
+            // Select the new group
+            currentGroup = newGroup.id;
+            showChatInterface();
+            loadMessages();
+            loadResources();
+        }
+
+        // Chat Functions
+        function handleSendMessage() {
+            const messageText = messageInput.value.trim();
+            if (!messageText) return;
+            
+            if (isAIModeEnabled) {
+                handleAIMessage(messageText);
+            } else {
+                sendGroupMessage(messageText);
+            }
+            
+            messageInput.value = '';
+        }
+
+        function handleAIMessage(userMessage) {
+            // Add user message to chat
+            addUserMessage(userMessage);
+            
+            // Show thinking indicator
+            const thinkingMsg = addSystemMessage('Study Buddy AI is thinking...');
+            
+            // Process after a short delay to simulate thinking
+            setTimeout(() => {
+                // Remove thinking message
+                thinkingMsg.remove();
+                
+                // Generate AI response
+                const aiResponse = generateAIResponse(userMessage);
+                addAIMessage(aiResponse);
+            }, 1500);
+        }
+
+        function sendGroupMessage(messageText) {
+            // Save message to storage
+            const message = {
+                id: AppData.generateId(),
+                text: messageText,
+                senderId: currentUser.id,
+                senderName: currentUser.email,
+                timestamp: new Date().toISOString(),
+                groupId: currentGroup
+            };
+            
+            AppData.addMessage(currentGroup, message);
+            
+            // Add to chat UI
+            addUserMessage(messageText);
+            
+            // Simulate other users responding occasionally
+            if (Math.random() > 0.7) {
+                setTimeout(() => {
+                    const responses = [
+                        "That's a great point!",
+                        "I was thinking the same thing.",
+                        "Can someone explain that further?",
+                        "Does anyone have notes on this topic?",
+                        "Let's schedule a study session for this."
+                    ];
+                    const randomResponse = responses[Math.floor(Math.random() * responses.length)];
+                    addOtherUserMessage(randomResponse, "Study Buddy");
+                }, 2000);
+            }
+        }
+
+        function loadMessages() {
+            const messages = AppData.getMessages(currentGroup);
+            chatMessages.innerHTML = '';
+            
+            // Add welcome message
+            addSystemMessage('Welcome to the study group chat! Start a conversation with your study buddies.');
+            
+            // Display messages
+            messages.forEach(msg => {
+                if (msg.senderId === currentUser.id) {
+                    addUserMessage(msg.text);
+                } else {
+                    addOtherUserMessage(msg.text, msg.senderName);
+                }
+            });
+            
+            // If AI mode is enabled, show AI welcome
+            if (isAIModeEnabled) {
+                showAIWelcomeMessage();
+            }
+        }
+
+        function addUserMessage(content) {
+            const messageElement = createMessageElement('user', content, 'You');
+            chatMessages.appendChild(messageElement);
+            scrollToBottom();
+        }
+
+        function addAIMessage(content) {
+            const messageElement = createMessageElement('ai', content, '🤖 Study Buddy AI');
+            chatMessages.appendChild(messageElement);
+            scrollToBottom();
+        }
+
+        function addOtherUserMessage(content, sender) {
+            const messageElement = createMessageElement('other', content, sender);
+            chatMessages.appendChild(messageElement);
+            scrollToBottom();
+        }
+
+        function addSystemMessage(content) {
+            const messageElement = document.createElement('div');
+            messageElement.className = 'message system';
+            messageElement.innerHTML = `<div class="message-content">${content}</div>`;
+            chatMessages.appendChild(messageElement);
+            scrollToBottom();
+            return messageElement;
+        }
+
+        function createMessageElement(type, content, sender) {
+            const messageElement = document.createElement('div');
+            messageElement.className = `message ${type}`;
+            
+            const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            messageElement.innerHTML = `
+                <div class="message-sender">${sender}</div>
+                <div class="message-content">${content}</div>
+                <div class="message-time">${time}</div>
+            `;
+            
+            return messageElement;
+        }
+
+        function scrollToBottom() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function updateAIIndicator() {
+            // Update AI indicator UI if needed
+        }
+
+        function showAIWelcomeMessage() {
+            addAIMessage("Hello! I'm your Study Buddy AI. I can help you create personalized study plans, provide study tips, or answer questions about your coursework. What would you like help with today?");
+        }
+
+        // AI Response Generation
+        function generateAIResponse(userMessage) {
+            // Simple AI response logic
+            const lowerMessage = userMessage.toLowerCase();
+            
+            if (lowerMessage.includes('study plan') || lowerMessage.includes('plan')) {
+                return "I'd be happy to help you create a study plan! First, tell me what subject(s) you'd like to focus on. I can create a customized plan based on your needs, available time, and learning preferences.";
+            } else if (lowerMessage.includes('tip') || lowerMessage.includes('advice')) {
+                return "Here's a study tip: Try the Pomodoro Technique - study for 25 minutes, then take a 5-minute break. Repeat this cycle for optimal focus! Research shows this method improves retention and prevents burnout.";
+            } else if (lowerMessage.includes('math') || lowerMessage.includes('calculus')) {
+                return "For mathematics, I recommend practicing problems regularly. Start with foundational concepts before moving to more complex topics. Would you like a specific math study plan? I can help with algebra, calculus, statistics, or other math subjects.";
+            } else if (lowerMessage.includes('science') || lowerMessage.includes('biology') || lowerMessage.includes('physics') || lowerMessage.includes('chemistry')) {
+                return "Science subjects benefit from a combination of theory and practical application. I suggest creating concept maps to visualize relationships between ideas. Would you like me to generate a science study plan tailored to your specific subject?";
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey')) {
+                return "Hello! I'm your Study Buddy AI. I can help you with study plans, learning strategies, time management, and academic success tips. What would you like to work on today?";
+            } else if (lowerMessage.includes('thank')) {
+                return "You're welcome! I'm here to help whenever you need study assistance. Don't hesitate to ask if you have more questions!";
+            } else {
+                const responses = [
+                    "I understand you're looking for study help. Could you provide more details about what you need assistance with?",
+                    "That's an interesting question! I can help you with study strategies, resource recommendations, or creating a study schedule.",
+                    "I'd be happy to assist with your studies. What specific topic or subject are you working on?",
+                    "Let me help you optimize your study approach. Tell me more about your current challenges or goals."
+                ];
+                return responses[Math.floor(Math.random() * responses.length)];
+            }
+        }
+
+        // Resources Functions
+        function loadResources() {
+            const resources = AppData.getResources(currentGroup);
+            
+            resourcesGrid.innerHTML = '';
+            
+            if (resources.length === 0) {
+                resourcesGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h3>No Resources Shared Yet</h3>
+                        <p>Be the first to share a study resource!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            resources.forEach(resource => {
+                const resourceCard = document.createElement('div');
+                resourceCard.className = 'resource-card';
+                resourceCard.innerHTML = `
+                    <div class="resource-type">${resource.type}</div>
+                    <div class="resource-title">${resource.title}</div>
+                    <div class="resource-meta">
+                        <span>Shared by ${resource.sharedBy}</span>
+                        <span>${formatDate(resource.sharedAt)}</span>
+                    </div>
+                `;
+                
+                resourcesGrid.appendChild(resourceCard);
+            });
+        }
+
+        function handleAddResource() {
+            const title = prompt('Enter resource title:');
+            if (!title) return;
+            
+            const url = prompt('Enter resource URL:');
+            if (!url) return;
+            
+            const type = url.includes('.pdf') ? 'PDF' : 
+                        url.includes('youtube') ? 'Video' : 
+                        url.includes('docs.google') ? 'Document' : 'Link';
+            
+            const newResource = {
+                id: AppData.generateId(),
+                title: title,
+                url: url,
+                type: type,
+                sharedBy: currentUser.email,
+                sharedAt: new Date().toISOString(),
+                groupId: currentGroup
+            };
+            
+            AppData.addResource(currentGroup, newResource);
+            showToast('Resource added successfully!', 'success');
+            loadResources();
+        }
+
+        // Utility Functions
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffMs = now - date;
+            const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Today';
+            if (diffDays === 1) return 'Yesterday';
+            if (diffDays < 7) return `${diffDays} days ago`;
+            
+            return date.toLocaleDateString();
+        }
+
+        function showToast(message, type = 'info') {
+            toast.textContent = message;
+            toast.className = 'toast';
+            toast.classList.add(type, 'show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Initialize the app
+        window.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in from previous session
+            const loggedInUser = localStorage.getItem('studyBuddyCurrentUser');
+            if (loggedInUser) {
+                currentUser = JSON.parse(loggedInUser);
+                updateUIForLoggedInUser();
+
+
+
+
+                
+            }
+            
+            // Show home page by default
+            showPage('home-page');
+        });
+
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                closeModal();
+            }
+            if (e.target === createGroupModal) {
+                createGroupModal.style.display = 'none';
+            }
+        });
+
+        // Save current user to localStorage when logging in
+        window.addEventListener('beforeunload', () => {
+            if (currentUser) {
+                localStorage.setItem('studyBuddyCurrentUser', JSON.stringify(currentUser));
+            } else {
+                localStorage.removeItem('studyBuddyCurrentUser');
+            }
+        });
+    </script>
+</body>
+</html>
